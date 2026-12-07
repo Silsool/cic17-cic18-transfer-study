@@ -1,0 +1,18 @@
+---
+title: "NIDS dataset quality"
+subtitle: "Postdoc research log, SuperviZ WP5 (Oct 2026 – Sep 2027)"
+---
+
+Comparative characterization of network-intrusion datasets: does a NIDS trained on one dataset
+cover the traffic of another, and does that coverage predict performance?
+
+- **[Log](log/index.qmd)**: dated entries, newest first. Start here for progress.
+- **[Study notes](NOTES.md)**: current state, methodology risks and plan for the CIC2017 → CIC2018 study.
+- **[Roadmap](docs/ANALYSIS_ROADMAP.md)** and **[working findings](docs/TRANSFER_FINDINGS.md)**.
+- **Notebooks** (menu above): rendered with the outputs saved locally, not re-executed.
+
+## Studies
+
+| Study | Question | Status |
+| --- | --- | --- |
+| CIC2017 → CIC2018 transfer and coverage | Do detection errors on 2018 concentrate where 2017 training data gives weak support? | Probe computed; review in progress |

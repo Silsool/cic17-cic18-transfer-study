@@ -1,0 +1,11 @@
+---
+title: "Research log"
+listing:
+  contents: "*.md"
+  sort: "date desc"
+  type: table
+  fields: [date, title, description]
+---
+
+One entry per working session or result: what was done, what came out, what's next.
+Copy `_template.md.txt` to `YYYY-MM-DD-short-topic.md` to start a new entry.

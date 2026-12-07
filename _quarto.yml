@@ -1,0 +1,43 @@
+# Research log website and slides. Build locally with `quarto render`, preview with `quarto preview`.
+# Notebooks are NOT executed: the site shows whatever outputs are saved in them locally.
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - NOTES.md
+    - docs/*.md
+    - log/*.md
+    - log/index.qmd
+    - notebooks/*.ipynb
+
+execute:
+  enabled: false
+
+website:
+  title: "NIDS dataset quality – research log"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: log/index.qmd
+        text: Log
+      - href: NOTES.md
+        text: Study notes
+      - text: Analysis
+        menu:
+          - docs/ANALYSIS_ROADMAP.md
+          - docs/TRANSFER_FINDINGS.md
+      - text: Notebooks
+        menu:
+          - notebooks/binary_classification_baseline.ipynb
+          - notebooks/coverage_and_transfer_analysis.ipynb
+          - notebooks/dataset_compatibility.ipynb
+          - notebooks/dataset_comparison.ipynb
+          - notebooks/dataset_clustering.ipynb
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true

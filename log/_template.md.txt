@@ -1,0 +1,13 @@
+---
+title: "Short topic"
+date: YYYY-MM-DD
+description: "One line: the result or decision"
+---
+
+## Done
+
+## Result
+
+<!-- ![Caption](../figures/<study>/<figure>.png) -->
+
+## Next
