@@ -1,0 +1,21 @@
+---
+title: "Progress update"
+subtitle: "NIDS dataset quality"
+date: today
+format:
+  revealjs:
+    slide-number: true
+    incremental: false
+---
+
+## Where we are
+
+- One-line status
+
+## Result
+
+![Caption](../figures/cic17_18/example.png){width=80%}
+
+## Next steps
+
+- 

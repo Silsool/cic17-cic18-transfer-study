@@ -18,3 +18,12 @@ __pycache__/
 .pytest_cache/
 .env
 .env.*
+
+# Quarto
+_site/
+.quarto/
+
+/.quarto/
+**/*.quarto_ipynb
+slides/*.html
+slides/*_files/
