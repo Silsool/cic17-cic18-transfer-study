@@ -92,6 +92,14 @@ correlation, coverage ≠ causation, protocol/flags excluded from coverage. Addi
    2018: AWS, many more hosts, other OSes), so host-dependent features (initial window sizes, header
    lengths, IATs) shift for benign traffic too. Per-feature drift checks on **benign only** would separate
    environment shift from attack shift.
+   - *Checked 2026-12-07 against a colleague's harmonization config* (`mapping_cic18_improved_to_canonical.json`,
+     not in this repo). It maps improved-2018 column names to the original CSE-CIC-IDS2018 short names. The
+     improved 2017 and 2018 releases use the same long names (`Total Fwd Packet`, `FWD Init Win Bytes`, ...),
+     so this repo's exact-name intersection is equivalent for this pair. Differences in feature *choice*:
+     the colleague drops `Protocol` (with IPs, ports, Flow ID, timestamp, id) while this study one-hot encodes
+     it; the colleague keeps `ICMP Code`/`ICMP Type` as numeric features while this study excludes them. Both
+     exclude labels and `Attempted Category`. To confirm: the compatibility notebook's "Dropped from 2017/2018"
+     printout should list nothing beyond metadata.
 3. **Composition drives the headline number.** 2018 recall is a weighted average over a different attack mix,
    with labels absent from 2017 (e.g. LOIC-UDP/HOIC DDoS, differently named brute-force/web attacks). One large
    class can dominate the 23%. Report per-label recall, recall restricted to labels shared by name, and a
