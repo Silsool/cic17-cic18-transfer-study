@@ -69,11 +69,23 @@ Already noted in the repo docs: random-row split leakage, hashes are candidates 
 agreement of duplicates unaudited, attack names may not be equivalent across years, Wilson CIs ignore flow
 correlation, coverage ≠ causation, protocol/flags excluded from coverage. Additional points:
 
-1. **Dataset provenance.** The `* - Attempted` labels and `Attempted Category` column indicate the corrected
-   releases by Engelen et al. (2017: WTMC 2021; 2018: "Error Prevalence in NIDS datasets", CNS 2022), which
-   regenerated flows with a fixed CICFlowMeter. Record the exact release, download date and how the 500k 2018
-   sample was drawn (uniform? per day? stratified?). The sample's construction directly shapes the 2018
-   attack mix and therefore the headline recall.
+1. **Dataset provenance and 2018 sampling.** The `* - Attempted` labels and `Attempted Category` column indicate
+   the corrected releases by Engelen et al. (2017: WTMC 2021; 2018: "Error Prevalence in NIDS datasets", CNS
+   2022), which regenerated flows with a fixed CICFlowMeter. Record the exact release and download date.
+   The 500k 2018 sample comes from [`scripts/sample_flows.py`](scripts/sample_flows.py): stratified by
+   (capture day, raw label), each stratum gets `min(500, count)` rows, the remainder is allocated
+   proportionally, seed 2018. It writes `stratum_counts.csv` (original vs sampled count per stratum) and adds
+   a `capture_day` column. Consequences:
+   - Rare (day, label) strata are **oversampled**, so the sample's attack mix and benign share differ from
+     the full 2018 population. Raw sample metrics (the 23% recall, 5.5%/0.16% FPR) describe the sample, not
+     2018. Weight each row by `original_count / sampled_count` of its stratum to estimate population metrics,
+     and report both.
+   - Every 2018 day and label is present, which helps per-label analysis.
+   - `capture_day` enables per-day reporting and grouped analysis on the 2018 side. Check whether it
+     survives the compatibility step (it is not a 2017 column, so the shared-column intersection drops it;
+     re-join it by source row number if needed).
+   - The script reads every column as string; the compatibility notebook casts to 2017 types and stops on
+     failed casts.
 2. **Feature semantics across years.** The compatibility notebook matches column *names* only. If both years
    came from the same fixed extractor this is mostly fine; if not (e.g. original 2018 CSVs), definitions,
    timeouts and units can differ. Even with one extractor, the testbeds differ (2017: small on-premise LAN;
@@ -130,7 +142,8 @@ correlation, coverage ≠ causation, protocol/flags excluded from coverage. Addi
 4. Write the bounded conclusion in `docs/TRANSFER_FINDINGS.md`.
 
 **Phase B – Cheap robustness, predictions frozen.**
-5. Recall with/without `- Attempted`; shared-label-only and reweighted recall.
+5. Stratum-weighted 2018 metrics (from `stratum_counts.csv`); recall with/without `- Attempted`;
+   shared-label-only and 2017-mix–reweighted recall.
 6. Coverage sensitivity: k ∈ {1, 5, 20}, PCs at 90/95/99%, whitened vs unwhitened, local-density ratio.
 7. Class-aware coverage: neighbour label purity and per-class distances, which splits errors into
    "uncovered" vs "covered but conflicting".
