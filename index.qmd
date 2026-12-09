@@ -16,3 +16,4 @@ cover the traffic of another, and does that coverage predict performance?
 | Study | Question | Status |
 | --- | --- | --- |
 | CIC2017 → CIC2018 transfer and coverage | Do detection errors on 2018 concentrate where 2017 training data gives weak support? | Probe computed; review in progress |
+| Feature analysis | How can we audit the features to decide if they're usable for a given purpose/how do we simplify their representation? | "planned" (after we're done with review above) |
