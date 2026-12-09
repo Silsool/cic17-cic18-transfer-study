@@ -28,6 +28,7 @@ website:
         menu:
           - docs/ANALYSIS_ROADMAP.md
           - docs/TRANSFER_FINDINGS.md
+          - docs/FEATURE_ANALYSIS.md
       - text: Notebooks
         menu:
           - notebooks/binary_classification_baseline.ipynb
