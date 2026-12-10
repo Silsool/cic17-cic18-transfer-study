@@ -10,6 +10,8 @@ project:
     - log/*.md
     - log/index.qmd
     - notebooks/*.ipynb
+    - slides/*.qmd
+    - "!slides/template.qmd"
 
 execute:
   enabled: false
@@ -22,6 +24,8 @@ website:
         text: Home
       - href: log/index.qmd
         text: Log
+      - href: slides/index.qmd
+        text: Slides
       - href: NOTES.md
         text: Study notes
       - text: Analysis
