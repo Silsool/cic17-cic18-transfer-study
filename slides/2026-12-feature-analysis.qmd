@@ -1,0 +1,46 @@
+---
+title: "Progress update"
+subtitle: "NIDS dataset quality"
+date: 2026-12-10
+description: "Pitch of the feature-analysis side project"
+format:
+  revealjs:
+    slide-number: true
+    incremental: false
+---
+
+## Where we are
+
+- En phase d'éxégèse des notebooks écrits par chatGPT. Réorganisation des notebooks et du workflow
+
+## Result
+
+![RF results per attack category](../figures/rf_per_category.png){width=80%}
+
+## Next steps
+
+- lolol
+
+. . .
+
+- just kill me
+
+. . .
+
+- dying would feel nice now
+
+::: {.notes} 
+read with emphasis 
+:::
+
+
+## New slide
+
+:::: {.columns}
+::: {.column width="50%"}
+shall i compare thee to a summer's day? thou art more lovely and more temperate
+:::
+::: {.column width="50%"}
+rough winds do shake the darling buds of may, and summer's lease hath all too short a date
+:::
+::::

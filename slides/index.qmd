@@ -1,0 +1,10 @@
+---
+title: "Slides"
+listing:
+  contents:
+    - "*.qmd"
+    - "!template.qmd"
+  sort: "date desc"
+  type: table
+  fields: [date, title, description]
+---
